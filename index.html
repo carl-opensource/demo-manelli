@@ -26,7 +26,7 @@ a{color:inherit}button{font:inherit;color:inherit;cursor:pointer}
 .nav .wa{background:var(--yel);font-weight:700}
 @media(max-width:860px){.nav a:not(.wa){display:none}}
 .hero{max-width:1300px;margin:0 auto;padding:clamp(24px,4vw,44px) clamp(16px,4vw,44px) 0;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);gap:20px;align-items:center;min-height:calc(100vh - 90px)}
-.hero h1{font-size:clamp(42px,5.4vw,88px)}
+.hero h1{font-size:clamp(38px,4.6vw,76px)}
 .hero h1 mark{background:var(--yel);padding:0 .12em;border-radius:6px;color:inherit}
 .hero p{margin-top:20px;font-size:clamp(16px,1.3vw,19px);color:#3b3e42;max-width:470px}
 .cta{display:flex;gap:10px;flex-wrap:wrap;margin-top:26px}
@@ -35,7 +35,7 @@ a{color:inherit}button{font:inherit;color:inherit;cursor:pointer}
 .btn.y{background:var(--yel);color:var(--ink)}
 .btn.o{border-color:var(--ink)}.btn.o:hover{background:var(--ink);color:#fff}
 .btn svg{width:18px;height:18px}
-.ring{position:relative;aspect-ratio:1/1;max-height:76vh;width:100%}
+.ring{position:relative;aspect-ratio:1/1;max-height:76vh;width:100%;overflow:hidden}
 #gl{position:absolute;inset:0;width:100%;height:100%}
 .ring .mid{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);text-align:center;pointer-events:none}
 .ring .mid b{display:block;font-family:Unbounded;font-weight:800;font-size:clamp(54px,7vw,110px);line-height:.9;letter-spacing:-.05em}
@@ -148,12 +148,12 @@ let r;try{r=new THREE.WebGLRenderer({canvas,antialias:true,alpha:true});}catch(e
 if(r){
 r.setPixelRatio(Math.min(devicePixelRatio,2));r.toneMapping=THREE.ACESFilmicToneMapping;
 const scene=new THREE.Scene();const pm=new THREE.PMREMGenerator(r);scene.environment=pm.fromScene(new RoomEnvironment(),.04).texture;
-const cam=new THREE.PerspectiveCamera(32,1,.1,100);cam.position.set(0,0,12);
+const cam=new THREE.PerspectiveCamera(32,1,.1,100);cam.position.set(0,0,17.5);
 // lozenge (rhombus prism)
 const sh=new THREE.Shape();sh.moveTo(0,.42);sh.lineTo(.24,0);sh.lineTo(0,-.42);sh.lineTo(-.24,0);sh.closePath();
 const hole=new THREE.Path();hole.moveTo(0,.24);hole.lineTo(.12,0);hole.lineTo(0,-.24);hole.lineTo(-.12,0);hole.closePath();sh.holes.push(hole);
-const geo=new THREE.ExtrudeGeometry(sh,{depth:.08,bevelEnabled:true,bevelThickness:.02,bevelSize:.02,bevelSegments:3});geo.center();
-const N=180;
+const geo=new THREE.ExtrudeGeometry(sh,{depth:.08,bevelEnabled:true,bevelThickness:.02,bevelSize:.02,bevelSegments:3});geo.center();geo.scale(.72,.72,.72);
+const N=150;
 const ink=new THREE.MeshPhysicalMaterial({color:0x2a2c2f,metalness:.8,roughness:.25,clearcoat:1});
 const yel=new THREE.MeshPhysicalMaterial({color:0xF2D500,metalness:.3,roughness:.25,clearcoat:1,emissive:0x6b5e00,emissiveIntensity:.4});
 const A=new THREE.InstancedMesh(geo,ink,N),B=new THREE.InstancedMesh(geo,yel,N);scene.add(A,B);
