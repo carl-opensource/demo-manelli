@@ -58,14 +58,14 @@ h1,h2,h3{font-weight:700;letter-spacing:-.04em;line-height:1}
 /* hero */
 .hero{position:relative;min-height:calc(100vh - 31px);background:radial-gradient(80% 70% at 68% 45%,#fff 0%,var(--bg) 70%);overflow:hidden;display:flex;flex-direction:column}
 #gl{position:absolute;inset:0;width:100%;height:100%;display:block}
-.hgrid{position:relative;flex:1;display:grid;grid-template-columns:.85fr 1.15fr;align-items:center;gap:20px;padding-top:110px}
+.hgrid{position:relative;flex:1;display:grid;grid-template-columns:.95fr 1.05fr;align-items:center;gap:30px;padding-top:110px}
 .hl{position:relative;z-index:2}
 .kick{display:inline-flex;align-items:center;gap:10px;font-size:14px;font-weight:600;padding:7px 12px 7px 8px;border-radius:999px;background:#fff;box-shadow:0 0 0 1px var(--line)}
 .kick i{width:10px;height:10px;border-radius:50%;background:var(--y);box-shadow:0 0 0 3px rgba(239,223,0,.25)}
 .hero h1{font-size:clamp(40px,5vw,78px);margin-top:22px}
 .hsub{color:var(--muted);font-size:clamp(16px,1.25vw,18.5px);max-width:470px;margin-top:22px}
 .hb{display:flex;gap:10px;flex-wrap:wrap;margin-top:30px}
-.stage{position:relative;z-index:2;aspect-ratio:16/10;perspective:1400px}
+.stage{position:relative;z-index:2;aspect-ratio:16/10;max-height:56vh;width:100%;justify-self:center;perspective:1400px}
 .glow{position:absolute;left:12%;right:12%;top:22%;bottom:8%;border-radius:50%;background:radial-gradient(closest-side,var(--tint),transparent);opacity:.28;filter:blur(30px);transition:background .8s}
 .car{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;transition:transform .9s cubic-bezier(.2,.8,.1,1),opacity .6s,filter .6s}
 .car img{width:100%;height:100%;object-fit:contain;filter:drop-shadow(0 30px 30px rgba(14,16,18,.18))}
@@ -307,7 +307,7 @@ const SEDI=[{n:"Brescia",a:"Via Triumplina 83",t:"Renault, Dacia, Aixam",tel:"03
  {n:"Gavardo",a:"Via G. Quarena 173/A",t:"Renault, porta della Valle Sabbia",tel:"0365 34961",h:{v:[[1,6,[[8.5,12.5],[14.5,19]]]]},hr:[["Vendite, lun-sab","8:30-12:30, 14:30-19:00"],["Officina, lun-ven","8:00-12:00, 14:00-18:00"],["Officina, sabato","8:00-12:00"]],km:"22 km"},
  {n:"Desenzano",a:"Viale G. Marconi 88, Desenzano del Garda",t:"Renault e Dacia sul lago",tel:"030 9120702",h:{v:[[1,5,[[8.5,12.5],[14.5,18.75]]],[6,6,[[9,12.5],[14.5,18.5]]]]},hr:[["Vendite, lun-ven","8:30-12:30, 14:30-18:45"],["Vendite, sabato","9:00-12:30, 14:30-18:30"],["Officina, lun-ven","8:00-12:00, 14:00-18:00"]],km:"30 km"}];
 function openNow(h){const d=new Date(),wd=d.getDay()||7,t=d.getHours()+d.getMinutes()/60;return h.v.some(([a,b,sl])=>wd>=a&&wd<=b&&sl.some(([x,y])=>t>=x&&t<y))}
-$("#route").innerHTML=SEDI.map((s,i)=>`<div class="stop rv"><div class="node"><b>${s.n[0]}</b></div>${s.km?`<span class="km" style="left:-60px">${s.km} da Brescia</span>`:""}<div class="card"><h3>${s.n}</h3><p class="ad">${s.a}</p><p class="ad" style="color:var(--ink);font-weight:600">${s.t}</p><span class="st${openNow(s.h)?" open":""}"><i></i>${openNow(s.h)?"Vendite aperte ora":"Vendite chiuse ora"}</span><ul class="hrs">${s.hr.map(h=>`<li><span>${h[0]}</span>${h[1]}</li>`).join("")}</ul><div class="acts"><a class="btn b1" href="tel:+39${s.tel.replace(/\s/g,"")}">${s.tel}</a><a class="btn b2" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query=${encodeURIComponent("Manelli Renault "+s.a+" "+s.n)}">Indicazioni</a></div></div></div>`).join("");
+$("#route").innerHTML=SEDI.map((s,i)=>`<div class="stop rv"><div class="node"><b>${s.n[0]}</b></div>${s.km?`<span class="km" style="left:-170px">${s.km} da Brescia</span>`:""}<div class="card"><h3>${s.n}</h3><p class="ad">${s.a}</p><p class="ad" style="color:var(--ink);font-weight:600">${s.t}</p><span class="st${openNow(s.h)?" open":""}"><i></i>${openNow(s.h)?"Vendite aperte ora":"Vendite chiuse ora"}</span><ul class="hrs">${s.hr.map(h=>`<li><span>${h[0]}</span>${h[1]}</li>`).join("")}</ul><div class="acts"><a class="btn b1" href="tel:+39${s.tel.replace(/\s/g,"")}">${s.tel}</a><a class="btn b2" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query=${encodeURIComponent("Manelli Renault "+s.a+" "+s.n)}">Indicazioni</a></div></div></div>`).join("");
 
 /* services */
 const ic={c:'<path d="M3 13l2-6h14l2 6v5H3z"/><circle cx="7.5" cy="16.5" r="1.5"/><circle cx="16.5" cy="16.5" r="1.5"/>',k:'<rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/>',p:'<rect x="6" y="2" width="12" height="20" rx="2"/><path d="M11 18h2"/>',w:'<path d="M14.7 6.3a4 4 0 0 0-5.4 5.4L3 18l3 3 6.3-6.3a4 4 0 0 0 5.4-5.4l-2.5 2.5-2.4-.6-.6-2.4z"/>',t:'<circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="3"/>',e:'<path d="M3 12h18M3 6h18M3 18h12"/>',b:'<path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z"/>',r:'<path d="M20 12a8 8 0 1 1-3-6.2M20 4v5h-5"/>'};
